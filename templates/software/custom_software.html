@@ -1,0 +1,302 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Custom Software | LiG{% endblock %}
+
+{% block meta %}
+<meta name="description" content="Custom software built by LiG: POS systems, school management systems, and tailored business software solutions with training and support in Ghana.">
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/premium-it.css' %}">
+
+<style>
+  .cs-hero {
+    background: linear-gradient(135deg, #0d1b2a 0%, #1b2838 50%, #1a3a5c 100%);
+    padding: 7rem 0 5rem;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .cs-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -15%;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(66,133,244,0.15) 0%, transparent 70%);
+    z-index: 0;
+  }
+  .cs-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(52,168,83,0.1) 0%, transparent 70%);
+    z-index: 0;
+  }
+  .cs-hero .container { position: relative; z-index: 1; }
+  .cs-hero .cs-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 0.5rem 1.5rem;
+    border-radius: 100px;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.5px;
+  }
+  .cs-hero h1 {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+  }
+  .cs-hero .cs-subtitle {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.75);
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    line-height: 1.6;
+  }
+
+  .cs-intro { padding: 4rem 0; background: #ffffff; text-align: center; }
+  .cs-intro p { max-width: 780px; margin: 0 auto; color: #5f6368; font-size: 1.05rem; line-height: 1.7; }
+
+  .cs-solutions { background: #f8fafc; padding: 1rem 0 5rem; }
+  .cs-solution { padding: 4rem 0 0; }
+  .cs-solution + .cs-solution { border-top: 1px solid #e8edf2; margin-top: 4rem; }
+  .cs-eyebrow {
+    display: inline-block;
+    color: #1a73e8;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 0.75rem;
+  }
+  .cs-solution h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 800; color: #0d1b2a; margin-bottom: 0.75rem; }
+  .cs-tagline { font-size: 1.1rem; font-weight: 600; color: #1a3a5c; margin-bottom: 1rem; }
+  .cs-description { color: #5f6368; line-height: 1.75; margin-bottom: 1.75rem; }
+  .cs-icon-tile {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #1a73e8, #34a853);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.9rem;
+    box-shadow: 0 8px 20px rgba(26,115,232,0.2);
+    margin-bottom: 1.5rem;
+  }
+  .cs-feature-card {
+    background: #fff;
+    border: 1px solid #e8edf2;
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 8px 24px rgba(13,27,42,0.05);
+    height: 100%;
+  }
+  .cs-feature-card h3 { font-size: 1.15rem; font-weight: 700; color: #0d1b2a; margin-bottom: 1.25rem; }
+  .cs-feature-card ul { list-style: none; padding: 0; margin: 0; }
+  .cs-feature-card li { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.9rem; color: #3c4043; line-height: 1.5; }
+  .cs-feature-card li:last-child { margin-bottom: 0; }
+  .cs-feature-card li i { color: #34a853; margin-top: 4px; }
+  .cs-reverse { flex-direction: row-reverse; }
+
+  .cs-process { background: #fff; padding: 5rem 0; }
+  .cs-step {
+    background: #f8fafc;
+    border: 1px solid #e8edf2;
+    border-radius: 16px;
+    padding: 1.75rem;
+    height: 100%;
+    text-align: center;
+  }
+  .cs-step-number {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #e8f0fe;
+    color: #1a73e8;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+  .cs-step h4 { font-size: 1.05rem; font-weight: 700; color: #0d1b2a; margin-bottom: 0.5rem; }
+  .cs-step p { color: #5f6368; font-size: 0.95rem; line-height: 1.6; margin: 0; }
+
+  .cs-cta {
+    background: linear-gradient(135deg, #0d1b2a 0%, #1a3a5c 100%);
+    color: #fff;
+    padding: 4.5rem 0;
+    text-align: center;
+  }
+  .cs-cta h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 1rem; }
+  .cs-cta p { color: rgba(255,255,255,0.75); max-width: 650px; margin: 0 auto 2rem; line-height: 1.7; }
+  .cs-cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  /* Software buttons use the same royal blue as the hardware section */
+  .btn-premium {
+    background: var(--royal-blue-gradient);
+    color: #fff;
+    border: none;
+    box-shadow: 0 2px 5px rgba(0, 35, 102, 0.2);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .btn-premium:hover {
+    background: var(--royal-blue-hover);
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(0, 35, 102, 0.3);
+    transform: translateY(-2px);
+  }
+  .cs-outline-btn {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    border: 1px solid rgba(120, 170, 235, 0.65);
+    border-radius: 8px;
+    background: rgba(0, 35, 102, 0.35);
+    color: #fff;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  .cs-outline-btn:hover { background: var(--royal-blue-gradient); border-color: var(--royal-blue-light); color: #fff; }
+
+  @media (max-width: 991px) {
+    .cs-reverse { flex-direction: row; }
+    .cs-solution { padding-top: 3rem; }
+    .cs-icon-tile { margin-bottom: 1rem; }
+  }
+</style>
+
+<section class="cs-hero">
+  <div class="container">
+    <span class="cs-badge"><i class="fas fa-laptop-code me-2"></i>Custom Software</span>
+    <h1>Software Built Around Your Business</h1>
+    <p class="cs-subtitle">
+      Designed, developed, and supported in-house by LiG — from POS and school management
+      systems to tailor-made business software.
+    </p>
+    <div>
+      <a href="#custom-solutions" class="btn-premium">Explore Our Solutions</a>
+      <a href="https://wa.me/+233591884422?text=Hi%20LiG%2C%20I%27d%20like%20to%20talk%20about%20custom%20software."
+         class="cs-outline-btn" target="_blank" rel="noopener">
+        <i class="fab fa-whatsapp me-2"></i>Talk to an Expert
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="cs-intro">
+  <div class="container">
+    <h2 class="premium-section-title">Built in-house. Supported locally.</h2>
+    <p>
+      Off-the-shelf software rarely fits the way a business actually works. We build practical
+      systems around your workflows, train your team, and stay with you as your needs change.
+      Every solution below is developed by the LiG team and backed by ongoing local support.
+    </p>
+  </div>
+</section>
+
+<section class="cs-solutions" id="custom-solutions">
+  <div class="container">
+    {% for solution in solutions %}
+    <article class="cs-solution" id="{{ solution.anchor }}">
+      <div class="row align-items-center g-5 {% if forloop.counter|divisibleby:2 %}cs-reverse{% endif %}">
+        <div class="col-lg-5">
+          <div class="cs-icon-tile"><i class="fas {{ solution.icon }}"></i></div>
+          <span class="cs-eyebrow">Custom Software</span>
+          <h2>{{ solution.name }}</h2>
+          <p class="cs-tagline">{{ solution.tagline }}</p>
+          <p class="cs-description">{{ solution.description }}</p>
+          <a href="{{ solution.whatsapp_url }}" class="btn-premium" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp me-2"></i>{{ solution.cta_label }}
+          </a>
+        </div>
+        <div class="col-lg-7">
+          <div class="cs-feature-card">
+            <h3><i class="fas fa-check-double me-2"></i>What you get</h3>
+            <ul>
+              {% for feature in solution.features %}
+              <li><i class="fas fa-check-circle"></i><span>{{ feature }}</span></li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="cs-process">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="premium-section-title">How We Build It</h2>
+      <p class="premium-section-subtitle">A straightforward process from first conversation to launch and beyond.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="cs-step">
+          <span class="cs-step-number">1</span>
+          <h4>Discover</h4>
+          <p>We learn how your team works and agree on the problems the software needs to solve.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="cs-step">
+          <span class="cs-step-number">2</span>
+          <h4>Design</h4>
+          <p>We map out the screens, reports, and workflows before a single line of code is written.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="cs-step">
+          <span class="cs-step-number">3</span>
+          <h4>Build &amp; Train</h4>
+          <p>We develop, test, deploy the system, and train the people who will use it every day.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="cs-step">
+          <span class="cs-step-number">4</span>
+          <h4>Support</h4>
+          <p>We stay on hand for updates, fixes, and new features as your business grows.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-cta">
+  <div class="container">
+    <h2>Need Something Built for Your Business?</h2>
+    <p>
+      Tell us what you need. We will recommend the right approach, give you a clear quote,
+      and show you how it will work with your existing setup.
+    </p>
+    <div class="cs-cta-actions">
+      <a href="https://wa.me/+233591884422?text=Hi%20LiG%2C%20I%27d%20like%20a%20quote%20for%20custom%20software."
+         class="btn-premium" target="_blank" rel="noopener">
+        <i class="fab fa-whatsapp me-2"></i>Request a Quote
+      </a>
+      <a href="tel:+233591884422" class="cs-outline-btn">
+        <i class="fas fa-phone me-2"></i>Call +233 59 188 4422
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

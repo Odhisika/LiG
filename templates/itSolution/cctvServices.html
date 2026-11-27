@@ -9,12 +9,44 @@
 
 {% block content %}
 <link rel="stylesheet" href="{% static 'css/premium-it.css' %}">
+<link rel="stylesheet" href="{% static 'css/it-solutions-icons.css' %}">
+<link rel="stylesheet" href="{% static 'css/it-solutions-images.css' %}">
 
 <!-- Hero Section -->
-<section class="premium-hero">
+<section class="premium-hero it-hero it-hero-cctv">
     <div class="container text-center">
         <h1 class="hero-title">Comprehensive CCTV Services</h1>
         <p class="hero-subtitle">End-to-end security solutions including professional auditing, installation, smart analytics, and 24/7 technical support.</p>
+    </div>
+</section>
+
+<!-- Visual Showcase -->
+<section class="it-gallery premium-bg-white">
+    <div class="container">
+        <div class="it-gallery-heading">
+            <h2 class="premium-section-title">Security Systems In Action</h2>
+            <p class="premium-section-subtitle">Camera installation, smart detection, and round-the-clock support from LiG.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <figure class="it-gallery-card">
+                    <img src="https://images.unsplash.com/photo-1643123182527-3bd30840e7ed?auto=format&fit=crop&w=1600&q=85" alt="CCTV camera mounted indoors for security" loading="lazy">
+                    <figcaption class="it-gallery-caption">Home security cameras</figcaption>
+                </figure>
+            </div>
+            <div class="col-md-4">
+                <figure class="it-gallery-card">
+                    <img src="https://images.unsplash.com/photo-1590856029826-c7a73142bbf1?auto=format&fit=crop&w=1600&q=85" alt="Surveillance camera watching a commercial space" loading="lazy">
+                    <figcaption class="it-gallery-caption">Commercial surveillance</figcaption>
+                </figure>
+            </div>
+            <div class="col-md-4">
+                <figure class="it-gallery-card">
+                    <img src="https://images.unsplash.com/photo-1614997550596-ae920c2fd163?auto=format&fit=crop&w=1600&q=85" alt="Live CCTV monitoring setup" loading="lazy">
+                    <figcaption class="it-gallery-caption">AI detection &amp; live monitoring</figcaption>
+                </figure>
+            </div>
+        </div>
     </div>
 </section>
 

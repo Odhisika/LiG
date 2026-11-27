@@ -347,6 +347,7 @@ class SoftwareProductAdmin(ProductAdminMixin, admin.ModelAdmin):
             'network-management': 'Software → Security & Utilities → Network Management',
             'development-tools': 'Software → Development → Development Tools',
             'database-software': 'Software → Development → Database Software',
+            'custom-software': 'Software → Custom Software',
         }
         return destinations.get(slug, f'Software → {obj.software_category.software_type}')
     storefront_destination.short_description = 'Storefront Destination'
@@ -368,6 +369,7 @@ class SoftwareProductAdmin(ProductAdminMixin, admin.ModelAdmin):
                 '- <b>Office Suite / Design / Creative / Accounting / Video / POS</b> appear under <b>Software → Applications</b>.<br>'
                 '- <b>Antivirus / VPN / Backup / Network Management</b> appear under <b>Software → Security &amp; Utilities</b>.<br>'
                 '- <b>Development Tools / Database Software</b> appear under <b>Software → Development</b>.<br>'
+                '- <b>Custom Software</b> is the in-house solutions showcase at <b>Software → Custom Software</b>.<br>'
                 'If the type does not exist yet, go to <b>Catalogue → Software Types</b> first.'
             )
         }),

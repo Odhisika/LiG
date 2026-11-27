@@ -81,6 +81,7 @@ urlpatterns = [
 
     # Navigation software links
     path('software/all/', views.software_all, name='software_all'),
+    path('software/custom-software/', views.custom_software, name='custom_software'),
     path('software/operatingSystems/', views.operatingSystems, name='operatingSystems'),
     path('software/applications/', views.applications, name='applications'),
     path('software/office-suite/', views.office_suite, name='office_suite'),

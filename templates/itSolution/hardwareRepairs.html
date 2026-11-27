@@ -9,14 +9,46 @@
 
 {% block content %}
 <link rel="stylesheet" href="{% static 'css/premium-it.css' %}">
+<link rel="stylesheet" href="{% static 'css/it-solutions-icons.css' %}">
+<link rel="stylesheet" href="{% static 'css/it-solutions-images.css' %}">
 
 <!-- Hero Section -->
-<section class="premium-hero">
+<section class="premium-hero it-hero it-hero-hardware">
     <div class="container text-center">
         <h1 class="hero-title">IT Hardware Repair Services</h1>
         <p class="hero-subtitle">Fast, reliable, and secure diagnostic and repair services for your enterprise hardware and personal computing devices.</p>
         <div class="mt-4">
             <a href="{% url 'hardwareServices' %}" class="btn-premium">Explore Options</a>
+        </div>
+    </div>
+</section>
+
+<!-- Visual Showcase -->
+<section class="it-gallery premium-bg-white">
+    <div class="container">
+        <div class="it-gallery-heading">
+            <h2 class="premium-section-title">Expert Repairs, Up Close</h2>
+            <p class="premium-section-subtitle">Component-level diagnostics and precision repairs carried out by the LiG technical team.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <figure class="it-gallery-card">
+                    <img src="https://images.unsplash.com/photo-1597733336794-12d05021d510?auto=format&fit=crop&w=1600&q=85" alt="Technician working inside a laptop during a hardware repair" loading="lazy">
+                    <figcaption class="it-gallery-caption">Laptop &amp; desktop component repair</figcaption>
+                </figure>
+            </div>
+            <div class="col-md-4">
+                <figure class="it-gallery-card">
+                    <img src="https://images.unsplash.com/photo-1580370636283-d0022380db55?auto=format&fit=crop&w=1600&q=85" alt="Technician running remote hardware diagnostics" loading="lazy">
+                    <figcaption class="it-gallery-caption">Fast, remote diagnostics</figcaption>
+                </figure>
+            </div>
+            <div class="col-md-4">
+                <figure class="it-gallery-card">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=85" alt="Close-up of a computer circuit board and microchips" loading="lazy">
+                    <figcaption class="it-gallery-caption">Motherboard &amp; circuit-level service</figcaption>
+                </figure>
+            </div>
         </div>
     </div>
 </section>

@@ -9,14 +9,46 @@
 
 {% block content %}
 <link rel="stylesheet" href="{% static 'css/premium-it.css' %}">
+<link rel="stylesheet" href="{% static 'css/it-solutions-icons.css' %}">
+<link rel="stylesheet" href="{% static 'css/it-solutions-images.css' %}">
 
 <!-- Hero Section -->
-<section class="premium-hero">
+<section class="premium-hero it-hero it-hero-cctv">
     <div class="container text-center">
         <h1 class="hero-title">Professional CCTV Installation</h1>
         <p class="hero-subtitle">Secure your home and business with high-definition, enterprise-grade surveillance solutions designed for absolute peace of mind.</p>
         <div class="mt-4">
             <a href="{% url 'cctvServices'%}" class="btn-premium">Explore Services</a>
+        </div>
+    </div>
+</section>
+
+<!-- Visual Showcase -->
+<section class="it-gallery premium-bg-white">
+    <div class="container">
+        <div class="it-gallery-heading">
+            <h2 class="premium-section-title">Surveillance That Watches Over You</h2>
+            <p class="premium-section-subtitle">High-definition cameras, clean installation, and reliable monitoring for homes and businesses.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <figure class="it-gallery-card">
+                    <img src="https://images.unsplash.com/photo-1643123182527-3bd30840e7ed?auto=format&fit=crop&w=1600&q=85" alt="CCTV security camera mounted on a building ceiling" loading="lazy">
+                    <figcaption class="it-gallery-caption">Indoor &amp; outdoor camera installation</figcaption>
+                </figure>
+            </div>
+            <div class="col-md-4">
+                <figure class="it-gallery-card">
+                    <img src="https://images.unsplash.com/photo-1590856029826-c7a73142bbf1?auto=format&fit=crop&w=1600&q=85" alt="Security surveillance camera monitoring an area" loading="lazy">
+                    <figcaption class="it-gallery-caption">Business surveillance systems</figcaption>
+                </figure>
+            </div>
+            <div class="col-md-4">
+                <figure class="it-gallery-card">
+                    <img src="https://images.unsplash.com/photo-1614997550596-ae920c2fd163?auto=format&fit=crop&w=1600&q=85" alt="Security camera used for live video monitoring" loading="lazy">
+                    <figcaption class="it-gallery-caption">Live remote monitoring</figcaption>
+                </figure>
+            </div>
         </div>
     </div>
 </section>

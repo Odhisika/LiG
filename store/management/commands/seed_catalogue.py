@@ -160,6 +160,14 @@ class Command(BaseCommand):
             {'name': 'Backup & Recovery',        'sort_order': 10},
             {'name': 'Network Management',       'sort_order': 11},
             {'name': 'Point of Sale (POS)',      'sort_order': 12},
+            {
+                'name': 'Custom Software',
+                'sort_order': 13,
+                'description': (
+                    'Systems designed and built in-house by LiG — POS, school management, '
+                    'and tailored business software.'
+                ),
+            },
         ]
         for item in software_types:
             obj, created = SoftwareTypes.objects.get_or_create(
@@ -168,6 +176,7 @@ class Command(BaseCommand):
                     'slug': slugify(item['name']),
                     'is_active': True,
                     'sort_order': item['sort_order'],
+                    'description': item.get('description', ''),
                 }
             )
             status = self.style.SUCCESS('created') if created else self.style.WARNING('already exists')

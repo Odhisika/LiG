@@ -66,7 +66,8 @@ class SoftwareTypesAdmin(admin.ModelAdmin):
                 'Examples:<br>'
                 '→ <b>Office Suite</b> → Software → Applications → Office Suite<br>'
                 '→ <b>Antivirus &amp; Security</b> → Software → Security &amp; Utilities → Antivirus &amp; Security<br>'
-                '→ <b>Database Software</b> → Software → Development → Database Software'
+                '→ <b>Database Software</b> → Software → Development → Database Software<br>'
+                '→ <b>Custom Software</b> → Software → Custom Software (in-house solutions showcase)'
             )
         }),
         ('Display Settings', {

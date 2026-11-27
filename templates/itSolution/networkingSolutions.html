@@ -9,14 +9,46 @@
 
 {% block content %}
 <link rel="stylesheet" href="{% static 'css/premium-it.css' %}">
+<link rel="stylesheet" href="{% static 'css/it-solutions-icons.css' %}">
+<link rel="stylesheet" href="{% static 'css/it-solutions-images.css' %}">
 
 <!-- Hero Section -->
-<section class="premium-hero">
+<section class="premium-hero it-hero it-hero-networking">
     <div class="container text-center">
         <h1 class="hero-title">Enterprise Networking Solutions</h1>
         <p class="hero-subtitle">Architecting lightning-fast, ultra-secure, and dynamically scalable network infrastructures for modern homes and businesses.</p>
         <div class="mt-4">
             <a href="{% url 'networkingServices' %}" class="btn-premium">Explore Capabilities</a>
+        </div>
+    </div>
+</section>
+
+<!-- Visual Showcase -->
+<section class="it-gallery premium-bg-white">
+    <div class="container">
+        <div class="it-gallery-heading">
+            <h2 class="premium-section-title">Networks Built To Perform</h2>
+            <p class="premium-section-subtitle">Structured cabling, managed switches, and server infrastructure deployed by LiG engineers.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <figure class="it-gallery-card">
+                    <img src="https://images.unsplash.com/photo-1506399558188-acca6f8cbf41?auto=format&fit=crop&w=1600&q=85" alt="Rows of server racks in a modern data center" loading="lazy">
+                    <figcaption class="it-gallery-caption">Server &amp; rack infrastructure</figcaption>
+                </figure>
+            </div>
+            <div class="col-md-4">
+                <figure class="it-gallery-card">
+                    <img src="https://images.unsplash.com/photo-1682559736721-c2e77ff4c650?auto=format&fit=crop&w=1600&q=85" alt="Network cables connected to enterprise equipment" loading="lazy">
+                    <figcaption class="it-gallery-caption">Structured network cabling</figcaption>
+                </figure>
+            </div>
+            <div class="col-md-4">
+                <figure class="it-gallery-card">
+                    <img src="https://images.unsplash.com/photo-1750711731797-25c3f2551ff8?auto=format&fit=crop&w=1600&q=85" alt="Network switch with Ethernet cables connected" loading="lazy">
+                    <figcaption class="it-gallery-caption">Core routing &amp; switching</figcaption>
+                </figure>
+            </div>
         </div>
     </div>
 </section>

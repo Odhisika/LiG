@@ -54,6 +54,7 @@ class StaticViewSitemap(Sitemap):
             'cctv_kits',
             'nvr_dvr',
             'software_all',
+            'custom_software',
             'operatingSystems',
             'applications',
             'office_suite',

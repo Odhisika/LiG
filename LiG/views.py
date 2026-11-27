@@ -10,6 +10,7 @@ from accounts.models import NewsletterSubscriber
 from django.core.exceptions import ValidationError
 from accounts.utils.validators import validate_email_domain
 from django.contrib import messages
+from urllib.parse import quote
 
 
 def home(request):
@@ -366,6 +367,90 @@ def software_all(request):
         empty_message='No software products are available at the moment.',
         empty_icon='fa-layer-group',
     )
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CUSTOM SOFTWARE — systems designed and built in-house by LiG.
+# These are quote-based solutions, not catalogue products with fixed prices.
+# ─────────────────────────────────────────────────────────────────────────────
+
+WHATSAPP_NUMBER = '+233591884422'
+
+CUSTOM_SOFTWARE_SOLUTIONS = [
+    {
+        'anchor': 'pos-system',
+        'name': 'LiG POS System',
+        'icon': 'fa-cash-register',
+        'tagline': 'Faster checkouts, accurate stock, clearer sales records',
+        'description': (
+            'A point-of-sale system built for shops, supermarkets, and service counters. '
+            'Ring up sales, print receipts, track what is on the shelf, and see how the '
+            'business is performing from one easy-to-use screen.'
+        ),
+        'features': [
+            'Quick checkout, receipts, and returns',
+            'Live inventory and stock-level tracking',
+            'Daily sales and revenue reports',
+            'Staff accounts with access levels',
+            'Works with receipt printers, scanners, and cash drawers',
+        ],
+        'cta_label': 'Request a POS Demo',
+        'enquiry': "Hi LiG, I'd like a demo and quote for the LiG POS System.",
+    },
+    {
+        'anchor': 'school-management-system',
+        'name': 'LiG School Management System',
+        'icon': 'fa-school',
+        'tagline': 'One place for students, classes, fees, and results',
+        'description': (
+            'A complete school management platform that brings admissions, attendance, '
+            'fees, timetables, and academic records together — giving administrators, '
+            'teachers, parents, and students the information they need.'
+        ),
+        'features': [
+            'Student records, admissions, and class placement',
+            'Attendance tracking and timetables',
+            'Fee billing and payment records',
+            'Exams, grading, and report cards',
+            'Parent and staff portals',
+        ],
+        'cta_label': 'Request a School Demo',
+        'enquiry': "Hi LiG, I'd like a demo and quote for the LiG School Management System.",
+    },
+    {
+        'anchor': 'business-software',
+        'name': 'Business Software Solutions',
+        'icon': 'fa-laptop-code',
+        'tagline': 'Tailored software built around how your business works',
+        'description': (
+            'From internal tools to customer-facing platforms, we design, build, and '
+            'support custom web, mobile, and desktop software that fits your processes '
+            'instead of forcing your team to work around off-the-shelf products.'
+        ),
+        'features': [
+            'Web, mobile, and desktop applications',
+            'Dashboards and business reporting tools',
+            'Workflow automation and internal systems',
+            'API and third-party integrations',
+            'Training, maintenance, and ongoing support',
+        ],
+        'cta_label': 'Discuss a Custom Solution',
+        'enquiry': "Hi LiG, I'd like to discuss a custom software solution for my business.",
+    },
+]
+
+
+def custom_software(request):
+    """Showcase the custom software LiG designs and builds in-house."""
+    solutions = []
+    for solution in CUSTOM_SOFTWARE_SOLUTIONS:
+        item = dict(solution)
+        item['whatsapp_url'] = (
+            f'https://wa.me/{WHATSAPP_NUMBER}?text={quote(solution["enquiry"])}'
+        )
+        solutions.append(item)
+    return render(request, 'software/custom_software.html', {'solutions': solutions})
+
 
 def operatingSystems(request):
     """Operating System software products."""

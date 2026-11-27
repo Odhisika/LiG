@@ -1,0 +1,31 @@
+/* IT Solutions pages: plain Font Awesome icons, no coloured icon tiles. */
+.premium-icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin-bottom: 0.75rem;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none;
+    color: var(--royal-blue, #002366) !important;
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.premium-icon-box i {
+    font-size: inherit;
+    color: inherit;
+}
+
+.premium-icon-box.icon-blue,
+.premium-icon-box.icon-red,
+.premium-icon-box.icon-yellow,
+.premium-icon-box.icon-green,
+.premium-icon-box.icon-purple,
+.premium-icon-box.icon-teal {
+    background: transparent !important;
+    color: var(--royal-blue, #002366) !important;
+}

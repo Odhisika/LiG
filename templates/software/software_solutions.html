@@ -217,42 +217,58 @@
     position: relative;
   }
 
+  /* Software buttons use the same royal blue as the hardware section */
+  .btn-premium {
+    background: var(--royal-blue-gradient);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 2px 5px rgba(0, 35, 102, 0.2);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .btn-premium:hover {
+    background: var(--royal-blue-hover);
+    color: #ffffff;
+    box-shadow: 0 5px 15px rgba(0, 35, 102, 0.3);
+    transform: translateY(-2px);
+  }
+
   .btn-software {
-    background-color: #25D366;
+    background: var(--royal-blue-gradient);
     color: #ffffff;
     border-radius: 24px;
     padding: 0.75rem 2.5rem;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.3px;
     border: none;
-    box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3);
-    transition: all 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0, 35, 102, 0.2);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     display: inline-block;
     text-decoration: none;
   }
   .btn-software:hover {
-    background-color: #1da851;
+    background: var(--royal-blue-hover);
     color: #ffffff;
-    box-shadow: 0 1px 3px 0 rgba(60,64,67,0.3), 0 4px 8px 3px rgba(60,64,67,0.15);
-    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(0, 35, 102, 0.3);
+    transform: translateY(-2px);
   }
 
   .btn-software-outline {
-    background-color: transparent;
+    background: rgba(0, 35, 102, 0.35);
     color: #ffffff;
-    border: 2px solid rgba(255,255,255,0.3);
+    border: 2px solid rgba(120, 170, 235, 0.65);
     border-radius: 24px;
     padding: 0.75rem 2.5rem;
-    font-weight: 500;
-    transition: all 0.2s ease;
+    font-weight: 600;
+    transition: all 0.3s ease;
     display: inline-block;
     text-decoration: none;
     margin-left: 0.75rem;
   }
   .btn-software-outline:hover {
-    background-color: rgba(255,255,255,0.1);
-    border-color: rgba(255,255,255,0.5);
+    background: var(--royal-blue-gradient);
+    border-color: var(--royal-blue-light);
     color: #ffffff;
+    transform: translateY(-2px);
   }
 
   /* ─── Preview Modal ─── */
