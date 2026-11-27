@@ -124,6 +124,24 @@ Store | LiG - Computers, Software & Accessories in Ghana
 
             <!-- Main Product Area -->
             <main class="product-area">
+                {% if keyword and 'search' in request.path %}
+                    {% if corrected_query %}
+                        <div class="search-hint">
+                            <i class="fas fa-magic"></i>
+                            <span>
+                                No exact match for <strong>“{{ keyword }}”</strong>. Did you mean
+                                <a href="{% url 'search' %}?keyword={{ corrected_query|urlencode }}"><strong>{{ corrected_query }}</strong></a>?
+                                Showing results for that.
+                            </span>
+                        </div>
+                    {% elif fuzzy_used %}
+                        <div class="search-hint">
+                            <i class="fas fa-search"></i>
+                            <span>No exact match for <strong>“{{ keyword }}”</strong>. Here are the closest products we found.</span>
+                        </div>
+                    {% endif %}
+                {% endif %}
+
                 <!-- Results Header -->
                 <div class="results-header">
                     <div class="results-info">
@@ -192,6 +210,14 @@ Store | LiG - Computers, Software & Accessories in Ghana
                             </div>
                             <h3 class="no-results-title">No products found</h3>
                             <p class="no-results-text">Try adjusting your search criteria or browse our categories</p>
+                            {% if suggestions %}
+                                <div class="search-suggestions">
+                                    <span class="search-suggestions-label">Did you mean:</span>
+                                    {% for suggestion in suggestions %}
+                                        <a href="{% url 'search' %}?keyword={{ suggestion|urlencode }}">{{ suggestion }}</a>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
                             <a href="{% url 'store' %}" class="browse-all-btn">
                                 <i class="fas fa-arrow-left"></i>
                                 Browse All Products
@@ -206,7 +232,7 @@ Store | LiG - Computers, Software & Accessories in Ghana
                     <ul class="pagination">
                         {% if products.has_previous %}
                             <li class="page-item">
-                                <a class="page-link" href="?page={{ products.previous_page_number }}">
+                                <a class="page-link" href="?page={{ products.previous_page_number }}{% if keyword %}&amp;keyword={{ keyword|urlencode }}{% endif %}">
                                     <i class="fas fa-chevron-left"></i>
                                     Previous
                                 </a>
@@ -225,14 +251,14 @@ Store | LiG - Computers, Software & Accessories in Ghana
                                 </li>
                             {% else %}
                                 <li class="page-item">
-                                    <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+                                    <a class="page-link" href="?page={{ i }}{% if keyword %}&amp;keyword={{ keyword|urlencode }}{% endif %}">{{ i }}</a>
                                 </li>
                             {% endif %}
                         {% endfor %}
 
                         {% if products.has_next %}
                             <li class="page-item">
-                                <a class="page-link" href="?page={{ products.next_page_number }}">
+                                <a class="page-link" href="?page={{ products.next_page_number }}{% if keyword %}&amp;keyword={{ keyword|urlencode }}{% endif %}">
                                     Next
                                     <i class="fas fa-chevron-right"></i>
                                 </a>
@@ -683,6 +709,62 @@ Store | LiG - Computers, Software & Accessories in Ghana
     background: var(--primary-hover);
     color: white;
     text-decoration: none;
+}
+
+/* Search hints & suggestions */
+.search-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    background: #eff6ff;
+    border-bottom: 1px solid #dbeafe;
+    color: #1e40af;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.search-hint i {
+    margin-top: 0.15rem;
+}
+
+.search-hint a {
+    color: var(--primary-color);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.search-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin: -0.5rem 0 1.75rem;
+}
+
+.search-suggestions-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.search-suggestions a {
+    display: inline-block;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.search-suggestions a:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #ffffff;
 }
 
 /* No Results */
