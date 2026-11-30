@@ -2,11 +2,11 @@
 {% load static %}
 {% block meta %}
 <meta name="description"
-    content="Explore LIG at lig.com.gh – Ghana’s trusted source for laptops, desktop computers, accessories, software, and professional IT services. Reliable tech solutions for individuals and businesses." />
+    content="Explore LIG at lig.com.gh – Ghana’s trusted source for laptops, accessories and custom software, including our POS system, school management system and tailored business software." />
 
 <meta property="og:title" content="LIG | IT Solutions, Electronics & Computers in Ghana" />
 <meta property="og:description"
-    content="Visit lig.com.gh to discover laptops, software, accessories and more. Trusted by Ghanaians for quality IT products and support." />
+    content="Discover laptops, accessories and software built by LiG, including POS, school management and custom business systems." />
 <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="LIG" />
@@ -59,6 +59,7 @@
 
 
 {% include 'partials/_home.html' %}
+{% include 'partials/_home_software.html' %}
 {% include 'partials/_cdw_home.html' %}
 
 {% endblock %}

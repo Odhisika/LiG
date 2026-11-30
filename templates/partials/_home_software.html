@@ -1,0 +1,243 @@
+{% load static %}
+
+<!-- LiG software products, showcased near the top of the homepage -->
+<style>
+    .hs-section,
+    .hs-section * {
+        box-sizing: border-box;
+    }
+
+    .hs-section {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #0d1b2a 0%, #14293f 55%, #1a3a5c 100%);
+        padding: 5rem 0 4rem;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .hs-section::before,
+    .hs-section::after {
+        content: '';
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .hs-section::before {
+        top: -45%;
+        right: -12%;
+        width: 700px;
+        height: 700px;
+        background: radial-gradient(circle, rgba(66, 133, 244, 0.18) 0%, transparent 70%);
+    }
+
+    .hs-section::after {
+        bottom: -40%;
+        left: -10%;
+        width: 560px;
+        height: 560px;
+        background: radial-gradient(circle, rgba(52, 168, 83, 0.12) 0%, transparent 70%);
+    }
+
+    .hs-container {
+        position: relative;
+        z-index: 1;
+    }
+
+    .hs-heading {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 3rem;
+    }
+
+    .hs-heading h2 {
+        font-size: clamp(2rem, 4vw, 2.9rem);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -1px;
+        color: #fff;
+        margin: 0 0 1rem;
+    }
+
+    .hs-heading p {
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 1.05rem;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    .hs-card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 18px;
+        padding: 2rem;
+        box-shadow: 0 18px 40px rgba(3, 15, 30, 0.28);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hs-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 24px 50px rgba(3, 15, 30, 0.38);
+    }
+
+    .hs-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .hs-icon {
+        color: #1a73e8;
+        display: inline-flex;
+        align-items: center;
+        font-size: 2.5rem;
+        line-height: 1;
+    }
+
+    .hs-card h3 {
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: #0d1b2a;
+        margin: 0 0 0.5rem;
+    }
+
+    .hs-tagline {
+        color: #1a3a5c;
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin: 0 0 0.75rem;
+    }
+
+    .hs-description {
+        color: #5f6368;
+        font-size: 0.92rem;
+        line-height: 1.7;
+        margin: 0 0 1.25rem;
+    }
+
+    .hs-features {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1.75rem;
+    }
+
+    .hs-features li {
+        color: #3c4043;
+        font-size: 0.88rem;
+        line-height: 1.5;
+        margin-bottom: 0.55rem;
+    }
+
+    .hs-features li:last-child {
+        margin-bottom: 0;
+    }
+
+    .hs-features li i {
+        color: #34a853;
+        margin-right: 0.5rem;
+    }
+
+    .hs-bottom {
+        margin-top: 2.5rem;
+        padding-top: 1.75rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        text-align: center;
+    }
+
+    .hs-bottom p {
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    @media (max-width: 767px) {
+        .hs-section {
+            padding: 3.5rem 0 3rem;
+        }
+
+        .hs-heading {
+            margin-bottom: 2rem;
+        }
+
+        .hs-card {
+            padding: 1.5rem;
+        }
+    }
+</style>
+
+<section class="hs-section">
+    <div class="container hs-container">
+        <div class="hs-heading">
+            <h2>Software built for the way your business works</h2>
+            <p>From the counter to the classroom to the whole organisation, we build practical systems, deploy them and
+                support them in Ghana.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <article class="hs-card">
+                    <div class="hs-card-top">
+                        <span class="hs-icon"><i class="fas fa-cash-register"></i></span>
+                    </div>
+                    <h3>LiG POS System</h3>
+                    <p class="hs-tagline">Faster checkouts. Accurate stock. Clearer sales.</p>
+                    <p class="hs-description">A complete point-of-sale system for shops, supermarkets and service
+                        counters, with sales, receipts, inventory and reports on one screen.</p>
+                    <ul class="hs-features">
+                        <li><i class="fas fa-check-circle"></i>Quick checkout, receipts and returns</li>
+                        <li><i class="fas fa-check-circle"></i>Live inventory and stock-level tracking</li>
+                        <li><i class="fas fa-check-circle"></i>Daily sales and revenue reports</li>
+                        <li><i class="fas fa-check-circle"></i>Works with printers, scanners and cash drawers</li>
+                    </ul>
+                </article>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <article class="hs-card">
+                    <div class="hs-card-top">
+                        <span class="hs-icon"><i class="fas fa-school"></i></span>
+                    </div>
+                    <h3>LiG School Management System</h3>
+                    <p class="hs-tagline">Students, classes, fees and results in one place.</p>
+                    <p class="hs-description">A complete school platform that brings admissions, attendance, fees and
+                        academic records together for administrators, teachers, parents and students.</p>
+                    <ul class="hs-features">
+                        <li><i class="fas fa-check-circle"></i>Student records and admissions</li>
+                        <li><i class="fas fa-check-circle"></i>Attendance tracking and timetables</li>
+                        <li><i class="fas fa-check-circle"></i>Fee billing and payment records</li>
+                        <li><i class="fas fa-check-circle"></i>Exams, grading and report cards</li>
+                    </ul>
+                </article>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <article class="hs-card">
+                    <div class="hs-card-top">
+                        <span class="hs-icon"><i class="fas fa-laptop-code"></i></span>
+                    </div>
+                    <h3>Custom Business Software</h3>
+                    <p class="hs-tagline">Built around your processes, not the other way round.</p>
+                    <p class="hs-description">Web, mobile and desktop tools, dashboards and workflow automation.
+                        Designed, built and supported by LiG to fit the way your team actually works.</p>
+                    <ul class="hs-features">
+                        <li><i class="fas fa-check-circle"></i>Web, mobile and desktop applications</li>
+                        <li><i class="fas fa-check-circle"></i>Dashboards and reporting tools</li>
+                        <li><i class="fas fa-check-circle"></i>Automation and third-party integrations</li>
+                        <li><i class="fas fa-check-circle"></i>Training, maintenance and support</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+
+        <div class="hs-bottom">
+            <p>Need the hardware to go with the software? LiG supplies POS terminals, scanners, receipt printers and
+                more.</p>
+        </div>
+    </div>
+</section>
