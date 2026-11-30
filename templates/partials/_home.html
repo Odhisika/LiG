@@ -2,7 +2,7 @@
 <div class="hero-section">
     <!-- Hero Banner Carousel -->
     <div class="hero-carousel">
-        <!-- Slide 1 - Lenovo Aura -->
+        <!-- Slide 1 -->
         <div class="hero-slide active" data-slide="1">
             <div class="hero-background">
                 <div class="gradient-overlay"></div>
@@ -15,17 +15,16 @@
             <div class="hero-container">
                 <div class="hero-content">
                     <h1 class="hero-title">
-                        {% if banners.1 %}{{ banners.1.title_main }}{% else %}Next-Gen AI Performance{% endif %}
-                        <span class="highlight">{% if banners.1 %}{{ banners.1.title_highlight }}{% else %}Powered by Innovation{% endif %}</span>
+                        {% if banners.1 %}{{ banners.1.title_main }}{% else %}The right laptop for the work you do{% endif %}
+                        <span class="highlight">{% if banners.1 %}{{ banners.1.title_highlight }}{% else %}Configured for you{% endif %}</span>
                     </h1>
                     <p class="hero-description">
-                        {% if banners.1 %}{{ banners.1.description }}{% else %}Experience unprecedented AI capabilities with Intel® Core™ Ultra processors. 
-                        Our expert technicians configure Lenovo Aura Edition systems tailored to your needs.{% endif %}
+                        {% if banners.1 %}{{ banners.1.description }}{% else %}Tell us what you need it for. We suggest a machine that fits your budget, install the software you use and have it ready when you collect it.{% endif %}
                     </p>
                     <div class="hero-actions">
                         <button class="btn-primary">
                             <a href="{% if banners.1 %}{{ banners.1.button_link }}{% else %}{% url 'store' %}{% endif %}" class="btn-link" style="color: white; text-decoration: none;">
-                                <span>{% if banners.1 %}{{ banners.1.button_text }}{% else %}Explore Solutions{% endif %}</span>
+                                <span>{% if banners.1 %}{{ banners.1.button_text }}{% else %}Browse laptops{% endif %}</span>
                             </a>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -34,18 +33,10 @@
                     </div>
                     
                 </div>
-                <div class="hero-visual">
-                    <div class="floating-card">
-                        <img src="{% static 'images/banners/banner13.jpeg' %}" alt="Lenovo Laptop">
-                        <div class="tech-badge">
-                            <span class="badge-text">AI-Powered</span>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
 
-        <!-- Slide 2 - IT Services -->
+        <!-- Slide 2 -->
         <div class="hero-slide" data-slide="2">
             <div class="hero-background">
                 <div class="gradient-overlay"></div>
@@ -63,17 +54,16 @@
                         </svg>
                     </div>
                     <h1 class="hero-title">
-                        {% if banners.2 %}{{ banners.2.title_main }}{% else %}Expert IT Hardware{% endif %}
-                        <span class="highlight">{% if banners.2 %}{{ banners.2.title_highlight }}{% else %}Repair & Maintenance{% endif %}</span>
+                        {% if banners.2 %}{{ banners.2.title_main }}{% else %}Laptop acting up?{% endif %}
+                        <span class="highlight">{% if banners.2 %}{{ banners.2.title_highlight }}{% else %}We diagnose it first{% endif %}</span>
                     </h1>
                     <p class="hero-description">
-                        {% if banners.2 %}{{ banners.2.description }}{% else %}Keep your business operations running smoothly with our comprehensive repair services. 
-                        Certified technicians, rapid diagnostics, and guaranteed results.{% endif %}
+                        {% if banners.2 %}{{ banners.2.description }}{% else %}Screen, battery, keyboard, board or software trouble. We tell you what is wrong and what it will cost before we do any work.{% endif %}
                     </p>
                     <div class="hero-actions">
                         <button class="btn-primary">
                             <a href="{% if banners.2 %}{{ banners.2.button_link }}{% else %}{% url 'hardwareRepairs' %}{% endif %}" class="btn-link" style="color: white; text-decoration: none;">
-                                <span>{% if banners.2 %}{{ banners.2.button_text }}{% else %}Get Quote{% endif %}</span>
+                                <span>{% if banners.2 %}{{ banners.2.button_text }}{% else %}Book a repair{% endif %}</span>
                             </a>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -81,22 +71,10 @@
                         </button>
                     </div>
                 </div>
-                <div class="hero-visual">
-                    <div class="stats-grid">
-                        <div class="stat-item">
-                            <div class="stat-number">99.9%</div>
-                            <div class="stat-label">Uptime</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number">24/7</div>
-                            <div class="stat-label">Support</div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
 
-        <!-- Slide 3 - Hardware Upgrades -->
+        <!-- Slide 3 -->
         <div class="hero-slide" data-slide="3">
             <div class="hero-background">
                 <div class="gradient-overlay"></div>
@@ -114,17 +92,16 @@
                         </svg>
                     </div>
                     <h1 class="hero-title">
-                        {% if banners.3 %}{{ banners.3.title_main }}{% else %}Performance Upgrades{% endif %}
-                        <span class="highlight">{% if banners.3 %}{{ banners.3.title_highlight }}{% else %}That Transform{% endif %}</span>
+                        {% if banners.3 %}{{ banners.3.title_main }}{% else %}A quicker PC without the cost of a new one{% endif %}
+                        <span class="highlight">{% if banners.3 %}{{ banners.3.title_highlight }}{% else %}SSD and memory upgrades{% endif %}</span>
                     </h1>
                     <p class="hero-description">
-                        {% if banners.3 %}{{ banners.3.description }}{% else %}Extend your system's lifespan and boost productivity with custom hardware upgrades. 
-                        Memory, storage, and processor enhancements tailored to your workflow.{% endif %}
+                        {% if banners.3 %}{{ banners.3.description }}{% else %}We check the machine, fit a solid-state drive and more memory where it helps, and move your files across. Most upgrades are done the same day.{% endif %}
                     </p>
                     <div class="hero-actions">
                         <button class="btn-primary">
                             <a href="{% if banners.3 %}{{ banners.3.button_link }}{% else %}{% url 'hardwareRepairs' %}{% endif %}" class="btn-link" style="color: white; text-decoration: none;">
-                                <span>{% if banners.3 %}{{ banners.3.button_text }}{% else %}Upgrade Now{% endif %}</span>
+                                <span>{% if banners.3 %}{{ banners.3.button_text }}{% else %}Ask about an upgrade{% endif %}</span>
                             </a>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -132,22 +109,11 @@
                         </button>
                     </div>
                 </div>
-                <div class="hero-visual">
-                    <div class="upgrade-showcase">
-                        <div class="upgrade-item">
-                            <div class="upgrade-icon">RAM</div>
-                            <div class="upgrade-boost">+300%</div>
-                        </div>
-                        <div class="upgrade-item">
-                            <div class="upgrade-icon">SSD</div>
-                            <div class="upgrade-boost">+500%</div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
 
-        <!-- Slide 4 - Enterprise Solutions -->
+        {% if banners.4 or not banners %}
+        <!-- Slide 4 -->
         <div class="hero-slide" data-slide="4">
             <div class="hero-background">
                 <div class="gradient-overlay"></div>
@@ -165,17 +131,16 @@
                         </svg>
                     </div>
                     <h1 class="hero-title">
-                        {% if banners.4 %}{{ banners.4.title_main }}{% else %}Enterprise-Grade{% endif %}
-                        <span class="highlight">{% if banners.4 %}{{ banners.4.title_highlight }}{% else %}Infrastructure Solutions{% endif %}</span>
+                        {% if banners.4 %}{{ banners.4.title_main }}{% else %}Systems that grow with your business{% endif %}
+                        <span class="highlight">{% if banners.4 %}{{ banners.4.title_highlight }}{% else %}Servers, storage and workstations{% endif %}</span>
                     </h1>
                     <p class="hero-description">
-                        {% if banners.4 %}{{ banners.4.description }}{% else %}Scalable hardware solutions designed for enterprise environments. 
-                        From server infrastructure to workstation deployment, configured to your specifications.{% endif %}
+                        {% if banners.4 %}{{ banners.4.description }}{% else %}We look at what you have now and spec equipment around your workload and budget, without paying for power you will not use.{% endif %}
                     </p>
                     <div class="hero-actions">
                         <button class="btn-primary">
                             <a href="{% if banners.4 %}{{ banners.4.button_link }}{% else %}{% url 'store' %}{% endif %}" class="btn-link" style="color: white; text-decoration: none;">
-                                <span>{% if banners.4 %}{{ banners.4.button_text }}{% else %}Get Quote{% endif %}</span>
+                                <span>{% if banners.4 %}{{ banners.4.button_text }}{% else %}Talk to our team{% endif %}</span>
                             </a>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -183,28 +148,18 @@
                         </button>
                     </div>
                 </div>
-                <div class="hero-visual">
-                    <div class="enterprise-grid">
-                        <div class="feature-card">
-                            <span class="feature-title">Scalable</span>
-                        </div>
-                        <div class="feature-card">
-                            <span class="feature-title">Secure</span>
-                        </div>
-                        <div class="feature-card">
-                            <span class="feature-title">Reliable</span>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
+        {% endif %}
 
         <!-- Navigation -->
         <div class="carousel-nav">
             <button class="nav-dot active" data-slide="1"></button>
             <button class="nav-dot" data-slide="2"></button>
             <button class="nav-dot" data-slide="3"></button>
+            {% if banners.4 or not banners %}
             <button class="nav-dot" data-slide="4"></button>
+            {% endif %}
         </div>
 
         <!-- Progress Bar -->
@@ -237,10 +192,9 @@
             </div>
         </div>
     </div>
-    {% if not user.is_authenticated %}
     <div class="hero-actions d-flex justify-content-center align-items-center" >
         <button class="btn btn-vero">
-            <a href="{% url 'register' %}" class="btn-link text-white text-decoration-none d-flex align-items-center">
+            <a href="{% if user.is_authenticated %}{% url 'store' %}{% else %}{% url 'register' %}{% endif %}" class="btn-link text-white text-decoration-none d-flex align-items-center">
                 <span>Get Started</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -248,7 +202,6 @@
             </a>
         </button>
     </div>
-    {% endif %}
 </div>
 
 <style>
@@ -446,37 +399,6 @@
     align-items: center;
     padding-left: 2rem;
     animation: slideInRight 0.8s ease-out 0.4s both;
-}
-
-.floating-card {
-    position: relative;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 1.5rem;
-    padding: 2rem;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-    animation: float 6s ease-in-out infinite;
-}
-
-.floating-card img {
-    width: 100%;
-    max-width: 300px;
-    height: auto;
-    border-radius: 1rem;
-}
-
-.tech-badge {
-    position: absolute;
-    top: -10px;
-    right: -10px;
-    background: linear-gradient(135deg, #10b981, #059669);
-    color: white;
-    padding: 0.5rem 1rem;
-    border-radius: 2rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
 }
 
 .stats-grid {
@@ -679,12 +601,6 @@
     }
 }
 
-@keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-}
-
-
 /* Responsive Design - Fixed */
 @media (max-width: 1024px) {
     .hero-carousel {
@@ -762,17 +678,6 @@
         margin-top: 1rem;
     }
     
-    .floating-card {
-        max-width: 280px;
-        padding: 1.5rem;
-    }
-    
-    .floating-card img {
-        width: 100%;
-        max-width: 250px;
-        height: auto;
-    }
-    
     .hero-title {
         font-size: 1.75rem;
     }
@@ -848,15 +753,6 @@
         margin-top: 1rem;
     }
     
-    .floating-card {
-        max-width: 260px;
-        padding: 1.25rem;
-    }
-    
-    .floating-card img {
-        max-width: 220px;
-    }
-    
     .welcome-content h2 {
         font-size: 2rem;
     }
@@ -889,14 +785,6 @@
         font-size: 0.8rem;
     }
     
-    .floating-card {
-        max-width: 240px;
-        padding: 1rem;
-    }
-    
-    .floating-card img {
-        max-width: 200px;
-    }
 }
 
 /* Fix for iPhone-specific sizing */
@@ -920,7 +808,7 @@
 class HeroCarousel {
     constructor() {
         this.currentSlide = 1;
-        this.totalSlides = 4;
+        this.totalSlides = document.querySelectorAll('.hero-slide').length || 1;
         this.slideInterval = 8000; // 8 seconds
         this.progressInterval = null;
         this.autoSlideTimer = null;

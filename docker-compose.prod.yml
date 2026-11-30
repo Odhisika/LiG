@@ -90,7 +90,10 @@ services:
     image: pp-app:latest
     container_name: lig-pp-web
     restart: unless-stopped
-    command: sh -c "python manage.py migrate --noinput && exec gunicorn --bind 0.0.0.0:8000 --workers 2 --timeout 120 --access-logfile - config.wsgi:application"
+    command: >
+      sh -c 'until python manage.py migrate --noinput;
+      do echo "Database not ready yet, retrying..."; sleep 2;
+      done && exec gunicorn --bind 0.0.0.0:8000 --workers 2 --timeout 120 --access-logfile - config.wsgi:application'
     env_file:
       - .env.production
     environment:

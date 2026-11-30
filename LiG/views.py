@@ -1,5 +1,6 @@
 from django.shortcuts import render
-from store.models import Product, HomeBanner
+from store.models import Product
+from store.banner_rotation import get_active_banners, next_rotation_date
 from research.models import BlogModel
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
@@ -15,8 +16,13 @@ from urllib.parse import quote
 
 def home(request):
     products = Product.objects.filter(is_available=True).select_related('category').order_by('?')[:12]
-    active_banners = {banner.slide_number: banner for banner in HomeBanner.objects.filter(is_active=True)}
-    context = {'products': products, 'banners': active_banners}
+    banners, banner_batch = get_active_banners()
+    context = {
+        'products': products,
+        'banners': banners,
+        'banner_batch': banner_batch,
+        'next_banner_rotation': next_rotation_date(),
+    }
     return render(request, 'home.html', context)
 
 

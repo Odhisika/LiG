@@ -352,6 +352,7 @@ JAZZMIN_SETTINGS = {
         "store.SecurityCameraProduct",
         "store.Brand",
         "store.HomeBanner",
+        "store.BannerRotationSettings",
         "store.ReviewRating",
 
         # -- Categories ------------------------------------------------------
@@ -429,6 +430,7 @@ JAZZMIN_SETTINGS = {
         "store.Brand": "fas fa-copyright",
         "store.ReviewRating": "fas fa-star",
         "store.HomeBanner": "fas fa-images",
+        "store.BannerRotationSettings": "fas fa-sync-alt",
         "store.ProductTag": "fas fa-tags",
         "store.ProductGallery": "fas fa-photo-video",
         "store.ProductSpecification": "fas fa-list-ul",

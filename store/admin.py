@@ -1,14 +1,16 @@
 from django.contrib import admin
 from django.db import models
 from django.utils.safestring import mark_safe
+from django.utils.html import format_html
 from django import forms
 from .models import (
     Product, ComputerProduct, SoftwareProduct, PeripheralProduct,
     NetworkingProduct, UPSProduct, SecurityCameraProduct,
     ReviewRating, ProductGallery, Brand, ProductSpecification,
     ProductVariant, ProductTag, ProductTagRelation, ReviewHelpful,
-    HomeBanner
+    HomeBanner, BannerRotationSettings
 )
+from .banner_rotation import current_batch, get_settings
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1039,10 +1041,69 @@ class ReviewHelpfulAdmin(admin.ModelAdmin):
 
 @admin.register(HomeBanner)
 class HomeBannerAdmin(admin.ModelAdmin):
-    list_display = ('slide_number', 'title_main', 'is_active', 'updated_at')
+    list_display = ('batch', 'slide_number', 'title_main', 'is_current', 'is_active', 'image_thumb', 'updated_at')
     list_editable = ('is_active',)
-    list_filter = ('is_active',)
-    ordering = ('slide_number',)
+    list_filter = ('batch', 'is_active')
+    ordering = ('batch', 'slide_number')
+    search_fields = ('title_main', 'title_highlight', 'description')
+    readonly_fields = ('image_preview',)
+    fieldsets = (
+        ('Weekly set', {'fields': ('batch', 'slide_number', 'is_active')}),
+        ('Text', {'fields': ('title_main', 'title_highlight', 'description')}),
+        ('Button', {'fields': ('button_text', 'button_link')}),
+        ('Background image', {'fields': ('background_image', 'image_preview')}),
+    )
+    actions = ('force_batch_live', 'resume_rotation')
+
+    @admin.display(description='Live now')
+    def is_current(self, obj):
+        live = obj.batch == current_batch()
+        colour = '#16a34a' if live else '#9ca3af'
+        return format_html('<strong style="color:{};">{}</strong>', colour, 'YES' if live else '—')
+
+    @admin.display(description='Preview')
+    def image_thumb(self, obj):
+        return self.image_preview(obj, width=90)
+
+    def image_preview(self, obj, width=320):
+        if not obj or not obj.background_image:
+            return 'No image yet'
+        return format_html(
+            '<img src="{}" alt="{}" style="width:{}px;height:auto;border-radius:6px;" />',
+            obj.background_image.url,
+            obj.title_main,
+            width,
+        )
+
+    @admin.action(description='Make this set live now (pause auto rotation)')
+    def force_batch_live(self, request, queryset):
+        batch = queryset.order_by('batch').values_list('batch', flat=True).first()
+        settings = get_settings()
+        settings.batch_override = batch
+        settings.save(update_fields=['batch_override', 'updated_at'])
+        self.message_user(request, f'Set {batch} is now live. Automatic rotation is paused.')
+
+    @admin.action(description='Resume automatic weekly rotation')
+    def resume_rotation(self, request, queryset):
+        settings = get_settings()
+        settings.batch_override = None
+        settings.save(update_fields=['batch_override', 'updated_at'])
+        self.message_user(request, 'Automatic weekly rotation resumed.')
+
+
+@admin.register(BannerRotationSettings)
+class BannerRotationSettingsAdmin(admin.ModelAdmin):
+    list_display = ('anchor_date', 'days_per_batch', 'rotation_enabled', 'batch_override', 'updated_at')
+    readonly_fields = ('updated_at',)
+
+    def has_add_permission(self, request):
+        return not BannerRotationSettings.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def get_object(self, request, object_id, from_field=None):
+        return get_settings()
 
 
 # NOTE: The base Product model is intentionally NOT registered.

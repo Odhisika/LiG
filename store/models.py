@@ -3,6 +3,7 @@ from django.urls import reverse
 from django.db.models import Avg, Count
 from django.core.validators import MinValueValidator, MaxValueValidator
 from decimal import Decimal
+from datetime import date
 import uuid
 from category.models import Category, ComputerTypes, SoftwareTypes
 from accounts.models import Account
@@ -11,6 +12,11 @@ from accounts.utils.validators import validate_image
 
 def generate_sku():
     return f"SKU-{uuid.uuid4().hex[:8].upper()}"
+
+
+def default_banner_anchor_date():
+    """Week 1 of the banner rotation starts on Monday 30 Nov 2026."""
+    return date(2026, 11, 30)
 
 
 # Base Product Model
@@ -691,37 +697,84 @@ class ProductTagRelation(models.Model):
 
 
 class HomeBanner(models.Model):
+    """A hero banner belonging to one weekly set ("batch") of banners."""
+
     SLIDE_CHOICES = [
-        (1, 'Slide 1 (AI Performance)'),
-        (2, 'Slide 2 (IT Services)'),
-        (3, 'Slide 3 (Upgrades)'),
-        (4, 'Slide 4 (Enterprise Solutions)'),
+        (1, 'Slide 1'),
+        (2, 'Slide 2'),
+        (3, 'Slide 3'),
+        (4, 'Slide 4'),
     ]
-    slide_number = models.IntegerField(choices=SLIDE_CHOICES, unique=True, help_text="Which slide this banner represents (1 to 4)")
-    
+
+    batch = models.PositiveIntegerField(
+        default=1,
+        help_text="Weekly set this banner belongs to. Only one set is displayed on the home page at a time.",
+    )
+    slide_number = models.IntegerField(
+        choices=SLIDE_CHOICES,
+        help_text="Position of the banner within its weekly set.",
+    )
+
     # Text Content
     title_main = models.CharField(max_length=200, help_text="Main heading text")
     title_highlight = models.CharField(max_length=200, blank=True, help_text="Highlighted part of heading")
     description = models.TextField(max_length=500)
-    
+
     # Button
     button_text = models.CharField(max_length=50, default="Explore Solutions")
     button_link = models.CharField(max_length=200, default="/store/", help_text="Can be relative like /store/ or absolute like https://...")
-    
+
     # Background Image
     background_image = models.ImageField(upload_to='photos/banners/', validators=[validate_image])
-    
+
     # Status
-    is_active = models.BooleanField(default=True, help_text="Uncheck to hide this custom banner and show the default one.")
-    
+    is_active = models.BooleanField(default=True, help_text="Uncheck to hide this banner. Hidden banners are skipped during rotation.")
+
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         verbose_name = 'Home Banner'
         verbose_name_plural = 'Home Banners'
-        ordering = ['slide_number']
+        ordering = ['batch', 'slide_number']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['batch', 'slide_number'],
+                name='unique_banner_per_batch_slide',
+            ),
+        ]
 
     def __str__(self):
-        return f"Banner {self.slide_number}: {self.title_main}"
+        return f"Set {self.batch} · Slide {self.slide_number}: {self.title_main}"
+
+
+class BannerRotationSettings(models.Model):
+    """Singleton controlling how weekly home banner sets rotate."""
+
+    anchor_date = models.DateField(
+        default=default_banner_anchor_date,
+        help_text="Start date of set 1. Sets advance from this date every N days.",
+    )
+    days_per_batch = models.PositiveIntegerField(
+        default=7,
+        validators=[MinValueValidator(1)],
+        help_text="Number of days each set stays live (7 = one week).",
+    )
+    rotation_enabled = models.BooleanField(
+        default=True,
+        help_text="Uncheck to pause automatic rotation and show set 1 (or a forced set below).",
+    )
+    batch_override = models.PositiveIntegerField(
+        null=True,
+        blank=True,
+        help_text="Force one set to stay live and pause automatic rotation. Leave blank for normal rotation.",
+    )
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = 'Banner Rotation Settings'
+        verbose_name_plural = 'Banner Rotation Settings'
+
+    def __str__(self):
+        return 'Home banner rotation settings'
 
 

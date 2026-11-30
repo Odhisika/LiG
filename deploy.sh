@@ -239,6 +239,19 @@ if [ "${ROLLBACK:-0}" != 1 ]; then
         -e DJANGO_SETTINGS_MODULE=LiG.settings \
         lig-app:latest python manage.py migrate --noinput
 
+    # Idempotent: admin edits to the 12 banners are preserved. Set
+    # SEED_HOME_BANNERS_FORCE=1 to reset their copy and images to defaults.
+    say "Seeding home banners"
+    SEED_ARGS=""
+    if [ "${SEED_HOME_BANNERS_FORCE:-0}" = 1 ]; then
+        SEED_ARGS="--force"
+    fi
+    docker run --rm --network "$NET" --env-file "$ENV_FILE" \
+        -e DJANGO_SETTINGS_MODULE=LiG.settings -e RUN_MIGRATE=false \
+        -v "$APP_ROOT/media:/app/media" \
+        lig-app:latest python manage.py seed_home_banners $SEED_ARGS \
+        || die "Home banner seeding failed — previous deployment is still serving"
+
     say "Migrating PricePilot database"
     docker run --rm --network "$NET" --env-file "$ENV_FILE" \
         -e DJANGO_SETTINGS_MODULE=config.settings.prod \

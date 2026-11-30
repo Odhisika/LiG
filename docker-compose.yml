@@ -63,7 +63,10 @@ services:
 
   pp-web:
     build: ./pricepilot
-    command: sh -c "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"
+    command: >
+      sh -c 'until python manage.py migrate --noinput;
+      do echo "Database not ready yet, retrying..."; sleep 2;
+      done && python manage.py runserver 0.0.0.0:8000'
     volumes:
       - ./pricepilot:/app
       - ./db.sqlite3:/data/lig.sqlite3
@@ -76,10 +79,11 @@ services:
       USE_REDIS_CACHE: "True"
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "curl -s -o /dev/null http://localhost:8000/ || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://localhost:8000/admin/login/ || exit 1"]
       interval: 5s
       timeout: 5s
       retries: 20
+      start_period: 30s
     depends_on:
       db:
         condition: service_healthy
